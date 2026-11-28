@@ -3,869 +3,1042 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#dbeafe">
   <title>Edva Corretor - Gestão de Obra</title>
   <style>
-    /* Reset e Configurações Gerais - Foco em Legibilidade e Toque */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+      --primary: #007aff;
+      --primary-dark: #005bb5;
+      --success: #34c759;
+      --danger: #ff3b30;
+      --warning: #ff9500;
+      --text-main: #1c1c1e;
+      --text-muted: #636366;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: #e2e8f0;
-      color: #0f172a;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 45%, #dbeafe 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
 
-    /* Container simulando tela de celular exclusivo */
     .app-container {
       width: 100%;
       max-width: 480px;
-      background-color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
       position: relative;
-      padding-bottom: 30px;
+      padding-bottom: 100px;
     }
 
-    /* Cabeçalho Sólido e Profissional */
     header {
-      background-color: #1e3a8a;
-      color: #ffffff;
-      padding: 18px 20px;
-      border-bottom: 4px solid #d97706;
-    }
-
-    .header-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    header h1 {
-      font-size: 22px;
+    .brand-title {
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      letter-spacing: -0.4px;
+      color: var(--text-main);
     }
 
-    header p {
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .btn-obra-switch {
-      background-color: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #ffffff;
-      padding: 8px 12px;
-      border-radius: 8px;
+    .brand-sub {
       font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
-    /* Seletor de Obra Ativa */
-    .obra-banner {
-      background-color: #ffffff;
-      padding: 14px 20px;
-      border-bottom: 1px solid #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .obra-nome-label {
-      font-size: 12px;
-      color: #64748b;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .obra-nome-valor {
-      font-size: 18px;
-      font-weight: 800;
-      color: #1e293b;
-    }
-
-    .btn-editar-obra {
-      background-color: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+    .btn-trocar-casa {
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(0, 122, 255, 0.25);
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 20px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
-    /* Conteúdo Principal */
+    .btn-trocar-casa:active {
+      transform: scale(0.96);
+    }
+
     main {
       padding: 16px;
-      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Cartões Padrão */
-    .card {
-      background-color: #ffffff;
-      border-radius: 12px;
-      padding: 18px;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--glass-shadow);
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #334155;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    .obra-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 8px;
-    }
-
-    /* Bloco de Resumo Financeiro */
-    .total-gasto-box {
-      background-color: #f1f5f9;
-      padding: 16px;
-      border-radius: 10px;
-      border-left: 5px solid #1e3a8a;
-      margin-bottom: 14px;
-    }
-
-    .total-label {
-      font-size: 14px;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .total-valor {
-      font-size: 32px;
-      font-weight: 900;
-      color: #0f172a;
-      margin-top: 4px;
-    }
-
-    .lucro-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .mini-box {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 10px;
-      border-radius: 8px;
-    }
-
-    .mini-box span {
-      display: block;
-      font-size: 12px;
-      color: #64748b;
-      font-weight: 600;
-    }
-
-    .mini-box strong {
-      display: block;
-      font-size: 16px;
-      margin-top: 2px;
-      color: #0f172a;
-    }
-
-    .lucro-positivo { color: #15803d !important; }
-    .lucro-negativo { color: #b91c1c !important; }
-
-    /* Bloco de Andamento da Obra e Prazos */
-    .progresso-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .porcentagem-grande {
-      font-size: 28px;
-      font-weight: 900;
-      color: #1e3a8a;
-    }
-
-    .btn-mudar-porcentagem {
-      background-color: #1e3a8a;
-      color: #ffffff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .barra-fundo {
-      width: 100%;
-      height: 22px;
-      background-color: #e2e8f0;
-      border-radius: 11px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .barra-preenchimento {
-      height: 100%;
-      background-color: #16a34a;
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .datas-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      color: #475569;
-      margin-bottom: 12px;
-      background: #f8fafc;
-      padding: 10px;
-      border-radius: 8px;
-    }
-
-    .status-prazo {
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .status-em-dia {
-      background-color: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-
-    .status-atrasado {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-
-    .status-sem-data {
-      background-color: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-    }
-
-    /* Formulário Rápido de Lançamento de Gasto */
-    .categorias-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      align-items: flex-start;
       margin-bottom: 16px;
     }
 
-    .cat-btn {
-      background-color: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px 10px;
-      font-size: 16px;
+    .obra-tag {
+      font-size: 12px;
       font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .obra-titulo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .btn-engrenagem {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: transform 0.2s;
+      flex-shrink: 0;
     }
 
-    .cat-btn.ativa {
-      background-color: #1e3a8a;
-      border-color: #1e3a8a;
+    .btn-engrenagem:active {
+      transform: rotate(45deg) scale(0.92);
+    }
+
+    .andamento-box {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .andamento-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pct-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .pct-numero {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .btn-pct-obra {
+      background: linear-gradient(180deg, #007aff 0%, #0062cc 100%);
       color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s;
     }
 
-    .input-group {
+    .btn-pct-obra:active {
+      transform: scale(0.95);
+    }
+
+    .barra-progresso-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(120, 120, 128, 0.16);
+      border-radius: 10px;
+      overflow: hidden;
       margin-bottom: 14px;
     }
 
-    .input-group label {
-      display: block;
-      font-size: 15px;
+    .barra-progresso-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #007aff, #34c759);
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .datas-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .datas-row strong {
+      color: var(--text-main);
       font-weight: 700;
-      color: #334155;
+    }
+
+    .status-pill {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pill-ok {
+      background: rgba(52, 199, 89, 0.16);
+      color: #1b7a32;
+      border: 1px solid rgba(52, 199, 89, 0.3);
+    }
+
+    .pill-atraso {
+      background: rgba(255, 59, 48, 0.14);
+      color: #c92016;
+      border: 1px solid rgba(255, 59, 48, 0.3);
+    }
+
+    .pill-neutro {
+      background: rgba(142, 142, 147, 0.14);
+      color: var(--text-muted);
+    }
+
+    .financeiro-destaque {
+      padding-top: 4px;
+    }
+
+    .total-gasto-titulo {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .total-gasto-valor {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text-main);
+      margin: 4px 0 14px 0;
+    }
+
+    .venda-lucro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-pill-box {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .info-pill-box span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .info-pill-box strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text-main);
+    }
+
+    .texto-verde { color: #1b7a32 !important; }
+    .texto-vermelho { color: #c92016 !important; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    .grafico-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .grafico-row {
+      cursor: pointer;
+    }
+
+    .grafico-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .input-grande {
+    .grafico-track {
       width: 100%;
-      padding: 14px;
-      font-size: 22px;
-      font-weight: 800;
-      border: 2px solid #94a3b8;
-      border-radius: 10px;
-      color: #0f172a;
-      background-color: #ffffff;
-    }
-
-    .input-grande:focus {
-      outline: none;
-      border-color: #1e3a8a;
-    }
-
-    .input-texto {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 16px;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      color: #0f172a;
-    }
-
-    .btn-salvar-gasto {
-      width: 100%;
-      background-color: #15803d;
-      color: #ffffff;
-      border: none;
-      padding: 16px;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 4px 6px rgba(21, 128, 61, 0.25);
-    }
-
-    .btn-salvar-gasto:active {
-      transform: scale(0.98);
-    }
-
-    /* Gráfico Visual Simples (Barras Horizontais Claras) */
-    .grafico-item {
-      margin-bottom: 14px;
-    }
-
-    .grafico-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #1e293b;
-    }
-
-    .grafico-barra-bg {
-      width: 100%;
-      height: 16px;
-      background-color: #e2e8f0;
+      height: 12px;
+      background: rgba(120, 120, 128, 0.14);
       border-radius: 8px;
       overflow: hidden;
     }
 
-    .grafico-barra-fill {
+    .grafico-bar {
       height: 100%;
       border-radius: 8px;
+      transition: width 0.3s ease;
     }
 
-    /* Lista Estilo Planilha Simplificada */
-    .filtro-lista {
-      width: 100%;
-      padding: 10px;
-      font-size: 15px;
+    .resumo-custos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .custo-mini-card {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .custo-mini-card:active {
+      transform: scale(0.97);
+    }
+
+    .custo-mini-card.filtro-ativo {
+      border: 2px solid var(--primary);
+      background: rgba(0, 122, 255, 0.08);
+    }
+
+    .custo-cat-nome {
+      font-size: 13px;
       font-weight: 700;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      background-color: #f8fafc;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .lista-gastos {
+    .ponto-cor {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .custo-cat-valor {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .filtro-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .filtro-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-filtro {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill-filtro.ativo {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    .lista-anotacoes {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .gasto-row {
+    .anotacao-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px;
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
     }
 
-    .gasto-detalhes {
+    .anotacao-esq {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
-    .gasto-cat-badge {
-      display: inline-block;
-      font-size: 13px;
+    .anotacao-badge {
+      font-size: 12px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
+      padding: 3px 9px;
+      border-radius: 8px;
       color: #ffffff;
       width: fit-content;
     }
 
-    .gasto-obs {
-      font-size: 14px;
-      color: #334155;
+    .anotacao-obs {
+      font-size: 15px;
       font-weight: 600;
+      color: var(--text-main);
     }
 
-    .gasto-data {
-      font-size: 13px;
-      color: #64748b;
+    .anotacao-data {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
-    .gasto-direita {
+    .anotacao-dir {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .gasto-valor {
+    .anotacao-valor {
       font-size: 17px;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--text-main);
     }
 
-    .btn-apagar {
-      background-color: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-weight: 900;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    /* Botões Extras (Backup / WhatsApp) */
-    .acoes-extras {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-secundario {
-      background-color: #ffffff;
-      border: 2px solid #cbd5e1;
-      color: #1e293b;
-      padding: 12px;
-      border-radius: 10px;
+    .btn-excluir-item {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 59, 48, 0.12);
+      color: var(--danger);
+      border: none;
+      font-weight: 800;
       font-size: 14px;
-      font-weight: 700;
       cursor: pointer;
-      text-align: center;
     }
 
-    /* Modais (Janelas de Edição) */
-    .modal-overlay {
+    .btn-whatsapp {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #15803d;
+      padding: 16px;
+      border-radius: 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.98);
+    }
+
+    .dock-inferior {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 14px 20px 20px 20px;
+      background: linear-gradient(to top, rgba(241, 245, 249, 0.95) 60%, rgba(241, 245, 249, 0));
+      z-index: 50;
+    }
+
+    .btn-anotar-principal {
+      width: 100%;
+      background: linear-gradient(180deg, #1c1c1e 0%, #000000 100%);
+      color: #ffffff;
+      border: none;
+      padding: 18px;
+      border-radius: 20px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+
+    .btn-anotar-principal:active {
+      transform: scale(0.97);
+    }
+
+    .modal-backdrop {
       display: none;
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 100;
       justify-content: center;
-      align-items: center;
-      padding: 16px;
+      align-items: flex-end;
     }
 
-    .modal-box {
-      background-color: #ffffff;
+    .modal-sheet {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-top: 1px solid #ffffff;
       width: 100%;
-      max-width: 440px;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      max-height: 90vh;
+      max-width: 480px;
+      border-radius: 28px 28px 0 0;
+      padding: 24px 20px 32px 20px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+      max-height: 92vh;
       overflow-y: auto;
+      animation: subirSheet 0.22s ease-out;
     }
 
-    .modal-header {
+    @keyframes subirSheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 3px;
+      margin: 0 auto 16px auto;
+    }
+
+    .sheet-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 10px;
+      margin-bottom: 18px;
     }
 
-    .modal-header h3 {
-      font-size: 18px;
+    .sheet-header h3 {
+      font-size: 20px;
       font-weight: 800;
-      color: #0f172a;
+      letter-spacing: -0.4px;
     }
 
-    .btn-fechar {
-      background: #e2e8f0;
-      border: none;
+    .btn-fechar-sheet {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 18px;
+      background: rgba(120, 120, 128, 0.16);
+      border: none;
+      font-size: 16px;
       font-weight: 800;
+      color: var(--text-main);
       cursor: pointer;
     }
 
-    /* Controle Deslizante Grande para Porcentagem */
-    .slider-container {
-      text-align: center;
-      margin: 20px 0;
-    }
-
-    .slider-valor-display {
-      font-size: 42px;
-      font-weight: 900;
-      color: #1e3a8a;
-      margin-bottom: 15px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      height: 16px;
-      border-radius: 8px;
-      background: #cbd5e1;
-      outline: none;
-      margin-bottom: 20px;
-    }
-
-    .atalhos-porcentagem {
+    .categorias-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .atalho-pct {
-      padding: 10px 4px;
-      background: #f1f5f9;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 14px;
+    .cat-option {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    /* Lista de Obras no Modal */
-    .lista-obras-item {
+    .cat-option.selecionada {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    }
+
+    .campo-grupo {
+      margin-bottom: 16px;
+    }
+
+    .campo-grupo label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-apple-valor {
+      width: 100%;
+      padding: 16px;
+      font-size: 26px;
+      font-weight: 800;
+      border-radius: 16px;
+      border: 2px solid rgba(0, 122, 255, 0.3);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .input-apple-valor:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .input-apple {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .btn-confirmar-apple {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 17px;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.3);
+    }
+
+    /* Campo de digitação da porcentagem */
+    .pct-input-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0 24px 0;
+    }
+
+    .input-pct-numero {
+      width: 150px;
+      padding: 16px;
+      font-size: 40px;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 18px;
+      border: 2px solid rgba(0, 122, 255, 0.35);
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .input-pct-numero:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .pct-simbolo {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .casa-item-card {
+      background: #ffffff;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      margin-bottom: 10px;
       cursor: pointer;
     }
 
-    .lista-obras-item.selecionada {
-      border-color: #1e3a8a;
-      background-color: #eff6ff;
+    .casa-item-card.ativa {
+      border-color: var(--primary);
+      background: rgba(0, 122, 255, 0.06);
     }
 
-    /* Aviso Flutuante Rápido (Toast) */
     .toast {
       position: fixed;
-      bottom: 20px;
+      top: 80px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #0f172a;
+      background: rgba(28, 28, 30, 0.92);
+      backdrop-filter: blur(12px);
       color: #ffffff;
-      padding: 14px 24px;
-      border-radius: 30px;
-      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 24px;
+      font-size: 14px;
       font-weight: 700;
       z-index: 200;
       display: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       white-space: nowrap;
     }
 
-    /* Rodapé Exigido */
     footer {
       text-align: center;
-      padding: 24px 16px 12px 16px;
-      font-size: 14px;
+      padding: 12px 16px 24px 16px;
+      font-size: 13px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
 <div class="app-container">
-  <!-- Cabeçalho -->
   <header>
-    <div class="header-top">
-      <div>
-        <h1>Edva Corretor</h1>
-        <p>Controle de Construção e Custos</p>
-      </div>
-      <button class="btn-obra-switch" onclick="abrirModalObras()">Trocar Casa</button>
+    <div>
+      <div class="brand-title">Edva Corretor</div>
+      <div class="brand-sub">Gestão de Obras</div>
     </div>
+    <button class="btn-trocar-casa" onclick="abrirModalObras()">Trocar Casa</button>
   </header>
 
-  <!-- Barra da Obra Atual -->
-  <div class="obra-banner">
-    <div>
-      <div class="obra-nome-label">Obra Atual:</div>
-      <div class="obra-nome-valor" id="displayNomeObra">Casa 01 - Padrão</div>
-    </div>
-    <button class="btn-editar-obra" onclick="abrirModalConfigObra()">Editar Obra</button>
-  </div>
-
   <main>
-    <!-- 1. Lançar Novo Gasto (Topo para acesso imediato) -->
-    <section class="card">
-      <div class="card-title">
-        <span>+ Anotar Novo Gasto</span>
-      </div>
-
-      <label style="display:block; font-size:15px; font-weight:700; color:#334155; margin-bottom:8px;">1. Escolha o tipo de gasto:</label>
-      <div class="categorias-grid" id="gridCategorias">
-        <button type="button" class="cat-btn ativa" data-cat="Material" onclick="selecionarCategoria(this)">🧱 Material</button>
-        <button type="button" class="cat-btn" data-cat="Mão de Obra" onclick="selecionarCategoria(this)">👷 Mão de Obra</button>
-        <button type="button" class="cat-btn" data-cat="Acabamento" onclick="selecionarCategoria(this)">🎨 Acabamento</button>
-        <button type="button" class="cat-btn" data-cat="Elétrica" onclick="selecionarCategoria(this)">⚡ Elétrica</button>
-        <button type="button" class="cat-btn" data-cat="Escritura" onclick="selecionarCategoria(this)">📄 Escritura</button>
-        <button type="button" class="cat-btn" data-cat="Planta" onclick="selecionarCategoria(this)">📐 Planta</button>
-      </div>
-
-      <div class="input-group">
-        <label for="inputValor">2. Quanto gastou? (R$)</label>
-        <input type="text" id="inputValor" class="input-grande" inputmode="numeric" placeholder="R$ 0,00" oninput="formatarMoedaInput(this)">
-      </div>
-
-      <div class="input-group">
-        <label for="inputObs">3. Observação rápida (Opcional):</label>
-        <input type="text" id="inputObs" class="input-texto" placeholder="Ex: Cimento e areia, Pedreiro semana...">
-      </div>
-
-      <button type="button" class="btn-salvar-gasto" onclick="adicionarGasto()">Salvar Gasto</button>
-    </section>
-
-    <!-- 2. Resumo Financeiro e Previsão de Lucro -->
-    <section class="card">
-      <div class="card-title">
-        <span>Resumo de Dinheiro</span>
-      </div>
-
-      <div class="total-gasto-box">
-        <div class="total-label">TOTAL GASTO NESTA OBRA:</div>
-        <div class="total-valor" id="displayTotalGasto">R$ 0,00</div>
-      </div>
-
-      <div class="lucro-grid">
-        <div class="mini-box">
-          <span>Preço de Venda Previsto</span>
-          <strong id="displayValorVenda">R$ 0,00</strong>
-        </div>
-        <div class="mini-box">
-          <span>Lucro Estimado</span>
-          <strong id="displayLucroEstimado">R$ 0,00</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Andamento da Obra e Prazo -->
-    <section class="card">
-      <div class="card-title">
-        <span>Andamento e Prazo</span>
-      </div>
-
-      <div class="progresso-header">
+    <section class="glass-card">
+      <div class="obra-header">
         <div>
-          <span style="font-size:13px; color:#64748b; font-weight:700; display:block;">CONCLUÍDO:</span>
-          <span class="porcentagem-grande" id="displayPorcentagem">0%</span>
+          <div class="obra-tag">Obra Selecionada</div>
+          <h1 class="obra-titulo" id="displayNomeObra">Casa 01 - Padrão</h1>
         </div>
-        <button class="btn-mudar-porcentagem" onclick="abrirModalPorcentagem()">Mudar % da Obra</button>
+        <button class="btn-engrenagem" onclick="abrirModalEngrenagem()" title="Configurar Datas e Obra" aria-label="Configurar Obra">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </div>
 
-      <div class="barra-fundo">
-        <div class="barra-preenchimento" id="barraProgresso"></div>
+      <div class="andamento-box">
+        <div class="andamento-top">
+          <div>
+            <span class="pct-label">Progresso da Construção</span>
+            <div class="pct-numero" id="displayPorcentagem">0%</div>
+          </div>
+          <button class="btn-pct-obra" onclick="abrirModalPorcentagem()">
+            <span>% da Obra</span>
+          </button>
+        </div>
+
+        <div class="barra-progresso-bg">
+          <div class="barra-progresso-fill" id="barraProgresso"></div>
+        </div>
+
+        <div class="datas-row">
+          <span>Início: <strong id="displayDataInicio">--/--/----</strong></span>
+          <span>Meta Fim: <strong id="displayDataFim">--/--/----</strong></span>
+        </div>
+
+        <div id="boxStatusPrazo" class="status-pill pill-neutro">
+          Toque na engrenagem ⚙️ para definir as datas
+        </div>
       </div>
 
-      <div class="datas-info">
-        <div>
-          <strong>Início:</strong> <span id="displayDataInicio">--/--/----</span>
-        </div>
-        <div>
-          <strong>Meta Fim:</strong> <span id="displayDataFim">--/--/----</span>
-        </div>
-      </div>
+      <div class="financeiro-destaque">
+        <div class="total-gasto-titulo">Total Investido na Obra</div>
+        <div class="total-gasto-valor" id="displayTotalGasto">R$ 0,00</div>
 
-      <div id="boxStatusPrazo" class="status-prazo status-sem-data">
-        Defina as datas em "Editar Obra" para ver o prazo
+        <div class="venda-lucro-grid">
+          <div class="info-pill-box">
+            <span>Valor de Venda</span>
+            <strong id="displayValorVenda">R$ 0,00</strong>
+          </div>
+          <div class="info-pill-box">
+            <span>Lucro Previsto</span>
+            <strong id="displayLucroEstimado">R$ 0,00</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Gráfico Visual de Gastos por Categoria -->
-    <section class="card">
-      <div class="card-title">
-        <span>Gráfico de Gastos</span>
+    <section class="glass-card">
+      <div class="section-header">
+        <h2 class="section-title">Gráfico e Resumo dos Custos</h2>
       </div>
-      <div id="containerGrafico">
-        <!-- Preenchido via JS -->
+
+      <div class="grafico-lista" id="containerGrafico"></div>
+
+      <div style="font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:10px;">
+        Toque em uma categoria abaixo para filtrar a planilha:
       </div>
+      <div class="resumo-custos-grid" id="gridResumoCustos"></div>
     </section>
 
-    <!-- 5. Histórico Estilo Planilha -->
-    <section class="card">
-      <div class="card-title">
-        <span>Planilha de Anotações</span>
-        <span id="contadorItens" style="font-size:13px; color:#64748b;">0 itens</span>
+    <section class="glass-card" id="secaoPlanilha">
+      <div class="section-header">
+        <h2 class="section-title">Planilha de Anotações</h2>
+        <span id="contadorItens" style="font-size:13px; font-weight:700; color:var(--text-muted);">0 itens</span>
       </div>
 
-      <select id="filtroCategoria" class="filtro-lista" onchange="renderizarTudo()">
-        <option value="Todas">Mostrar Todas as Categorias</option>
-        <option value="Material">Apenas Material</option>
-        <option value="Mão de Obra">Apenas Mão de Obra</option>
-        <option value="Acabamento">Apenas Acabamento</option>
-        <option value="Elétrica">Apenas Elétrica</option>
-        <option value="Escritura">Apenas Escritura</option>
-        <option value="Planta">Apenas Planta</option>
-      </select>
-
-      <div class="lista-gastos" id="listaGastos">
-        <!-- Preenchido via JS -->
+      <div class="filtro-pills" id="barraFiltros">
+        <button class="pill-filtro ativo" data-cat="Todas" onclick="mudarFiltro(this)">Todos</button>
+        <button class="pill-filtro" data-cat="Material" onclick="mudarFiltro(this)">Material</button>
+        <button class="pill-filtro" data-cat="Mão de Obra" onclick="mudarFiltro(this)">Mão de Obra</button>
+        <button class="pill-filtro" data-cat="Acabamento" onclick="mudarFiltro(this)">Acabamento</button>
+        <button class="pill-filtro" data-cat="Elétrica" onclick="mudarFiltro(this)">Elétrica</button>
+        <button class="pill-filtro" data-cat="Escritura" onclick="mudarFiltro(this)">Escritura</button>
+        <button class="pill-filtro" data-cat="Planta" onclick="mudarFiltro(this)">Planta</button>
       </div>
+
+      <div class="lista-anotacoes" id="listaGastos"></div>
     </section>
 
-    <!-- 6. Compartilhar Resumo no WhatsApp e Backup -->
-    <div class="acoes-extras">
-      <button class="btn-secundario" onclick="enviarResumoWhatsApp()">📲 Enviar no WhatsApp</button>
-      <button class="btn-secundario" onclick="exportarBackup()">💾 Salvar Cópia</button>
-    </div>
+    <button class="btn-whatsapp" onclick="enviarResumoWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+      <span>Enviar Resumo no WhatsApp</span>
+    </button>
+
+    <footer>
+      Feito by Flownest(IA)
+    </footer>
   </main>
 
-  <!-- Rodapé Obrigatório -->
-  <footer>
-    Feito by Flownest(IA)
-  </footer>
+  <div class="dock-inferior">
+    <button class="btn-anotar-principal" onclick="abrirModalAnotar()">
+      <span style="font-size:22px; line-height:1;">+</span>
+      <span>Anotar Novo Gasto</span>
+    </button>
+  </div>
 </div>
 
-<!-- MODAL 1: Mudar Porcentagem da Obra -->
-<div class="modal-overlay" id="modalPorcentagem">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>Andamento da Obra</h3>
-      <button class="btn-fechar" onclick="fecharModais()">✕</button>
+<!-- MODAL 1: Anotar Novo Gasto -->
+<div class="modal-backdrop" id="modalAnotar" onclick="fecharSeClicarFora(event, 'modalAnotar')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>Anotar Novo Gasto</h3>
+      <button class="btn-fechar-sheet" onclick="fecharModais()">✕</button>
     </div>
-    <p style="font-size:15px; color:#475569;">Arraste a barra ou toque nos botões abaixo para atualizar quanto da casa já está pronto:</p>
-    
-    <div class="slider-container">
-      <div class="slider-valor-display" id="modalPctValor">0%</div>
-      <input type="range" id="sliderPct" min="0" max="100" step="1" oninput="atualizarPreviewPct(this.value)">
-      
-      <div class="atalhos-porcentagem">
-        <button type="button" class="atalho-pct" onclick="setPctAtalho(0)">0%</button>
-        <button type="button" class="atalho-pct" onclick="setPctAtalho(25)">25%</button>
-        <button type="button" class="atalho-pct" onclick="setPctAtalho(50)">50%</button>
-        <button type="button" class="atalho-pct" onclick="setPctAtalho(75)">75%</button>
-        <button type="button" class="atalho-pct" onclick="setPctAtalho(100)">100%</button>
+
+    <div class="campo-grupo">
+      <label>1. Selecione a Categoria:</label>
+      <div class="categorias-grid">
+        <button type="button" class="cat-option selecionada" data-cat="Material" onclick="selecionarCategoria(this)">🧱 Material</button>
+        <button type="button" class="cat-option" data-cat="Mão de Obra" onclick="selecionarCategoria(this)">👷 Mão de Obra</button>
+        <button type="button" class="cat-option" data-cat="Acabamento" onclick="selecionarCategoria(this)">🎨 Acabamento</button>
+        <button type="button" class="cat-option" data-cat="Elétrica" onclick="selecionarCategoria(this)">⚡ Elétrica</button>
+        <button type="button" class="cat-option" data-cat="Escritura" onclick="selecionarCategoria(this)">📄 Escritura</button>
+        <button type="button" class="cat-option" data-cat="Planta" onclick="selecionarCategoria(this)">📐 Planta</button>
       </div>
     </div>
 
-    <button class="btn-salvar-gasto" onclick="salvarPorcentagem()">Confirmar Porcentagem</button>
+    <div class="campo-grupo">
+      <label for="inputValor">2. Valor Gasto (R$):</label>
+      <input type="text" id="inputValor" class="input-apple-valor" inputmode="numeric" placeholder="R$ 0,00" oninput="formatarMoedaInput(this)">
+    </div>
+
+    <div class="campo-grupo">
+      <label for="inputObs">3. Descrição curta (Opcional):</label>
+      <input type="text" id="inputObs" class="input-apple" placeholder="Ex: Cimento, semana pedreiro, fios...">
+    </div>
+
+    <button type="button" class="btn-confirmar-apple" onclick="adicionarGasto()">Salvar Anotação</button>
   </div>
 </div>
 
-<!-- MODAL 2: Configurar Datas e Valor de Venda da Obra -->
-<div class="modal-overlay" id="modalConfigObra">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>Dados da Obra</h3>
-      <button class="btn-fechar" onclick="fecharModais()">✕</button>
+<!-- MODAL 2: Mudar Porcentagem da Obra (Digitando o valor) -->
+<div class="modal-backdrop" id="modalPorcentagem" onclick="fecharSeClicarFora(event, 'modalPorcentagem')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>Porcentagem da Obra</h3>
+      <button class="btn-fechar-sheet" onclick="fecharModais()">✕</button>
     </div>
 
-    <div class="input-group">
-      <label>Nome / Endereço da Casa:</label>
-      <input type="text" id="editNomeObra" class="input-texto" placeholder="Ex: Casa Rua 7 - Lote 12">
+    <p style="font-size:15px; color:var(--text-muted); text-align:center;">
+      Digite abaixo quantos porcento da obra já está concluído (de 0 a 100):
+    </p>
+
+    <div class="pct-input-wrapper">
+      <input type="number" id="inputPctNumero" class="input-pct-numero" inputmode="numeric" min="0" max="100" placeholder="0" oninput="limitarPorcentagem(this)">
+      <span class="pct-simbolo">%</span>
     </div>
 
-    <div class="input-group">
-      <label>Data que começou a obra:</label>
-      <input type="date" id="editDataInicio" class="input-texto">
-    </div>
-
-    <div class="input-group">
-      <label>Meta de data para terminar:</label>
-      <input type="date" id="editDataFim" class="input-texto">
-    </div>
-
-    <div class="input-group">
-      <label>Por quanto pretende vender? (R$)</label>
-      <input type="text" id="editValorVenda" class="input-texto" inputmode="numeric" placeholder="R$ 0,00" oninput="formatarMoedaInput(this)">
-    </div>
-
-    <button class="btn-salvar-gasto" onclick="salvarConfigObra()">Salvar Dados da Obra</button>
+    <button type="button" class="btn-confirmar-apple" onclick="salvarPorcentagem()">Confirmar Progresso</button>
   </div>
 </div>
 
-<!-- MODAL 3: Gerenciar / Trocar de Casa (Múltiplas Obras) -->
-<div class="modal-overlay" id="modalObras">
-  <div class="modal-box">
-    <div class="modal-header">
+<!-- MODAL 3: Engrenagem -->
+<div class="modal-backdrop" id="modalEngrenagem" onclick="fecharSeClicarFora(event, 'modalEngrenagem')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3>Configurações da Obra</h3>
+      <button class="btn-fechar-sheet" onclick="fecharModais()">✕</button>
+    </div>
+
+    <div class="campo-grupo">
+      <label>Nome ou Endereço da Casa:</label>
+      <input type="text" id="editNomeObra" class="input-apple" placeholder="Ex: Casa Jardim América">
+    </div>
+
+    <div class="campo-grupo">
+      <label>Data de Início da Obra:</label>
+      <input type="date" id="editDataInicio" class="input-apple">
+    </div>
+
+    <div class="campo-grupo">
+      <label>Meta de Término da Obra:</label>
+      <input type="date" id="editDataFim" class="input-apple">
+    </div>
+
+    <div class="campo-grupo">
+      <label>Valor Pretendido de Venda (R$):</label>
+      <input type="text" id="editValorVenda" class="input-apple" inputmode="numeric" placeholder="R$ 0,00" oninput="formatarMoedaInput(this)">
+    </div>
+
+    <button type="button" class="btn-confirmar-apple" onclick="salvarConfigObra()">Salvar Alterações</button>
+  </div>
+</div>
+
+<!-- MODAL 4: Trocar / Criar Casa -->
+<div class="modal-backdrop" id="modalObras" onclick="fecharSeClicarFora(event, 'modalObras')">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
       <h3>Minhas Obras</h3>
-      <button class="btn-fechar" onclick="fecharModais()">✕</button>
+      <button class="btn-fechar-sheet" onclick="fecharModais()">✕</button>
     </div>
-    <p style="font-size:14px; color:#475569; margin-bottom:12px;">Toque em uma casa para abrir os gastos dela:</p>
-    
-    <div id="listaObrasModal" style="margin-bottom:16px;"></div>
 
-    <div style="border-top:2px solid #f1f5f9; padding-top:14px;">
-      <label style="display:block; font-size:14px; font-weight:700; margin-bottom:6px;">Cadastrar Nova Casa:</label>
+    <div id="listaObrasModal" style="margin-bottom:18px;"></div>
+
+    <div style="border-top:1px solid rgba(0,0,0,0.08); padding-top:16px;">
+      <label style="display:block; font-size:14px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+        Iniciar Nova Obra:
+      </label>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="novaObraNome" class="input-texto" placeholder="Nome da nova casa...">
-        <button onclick="criarNovaObra()" style="background:#1e3a8a; color:#fff; border:none; padding:0 16px; border-radius:10px; font-weight:800; cursor:pointer;">Criar</button>
+        <input type="text" id="novaObraNome" class="input-apple" placeholder="Ex: Casa 02 - Lote 15">
+        <button onclick="criarNovaObra()" style="background:var(--primary); color:#fff; border:none; padding:0 18px; border-radius:14px; font-weight:800; cursor:pointer;">Criar</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Notificação Rápida -->
-<div class="toast" id="toastMsg">Salvo com sucesso!</div>
+<div class="toast" id="toastMsg">Salvo!</div>
 
 <script>
-  // Cores fixas por categoria para fácil identificação visual
   const CORES_CATEGORIAS = {
-    "Material": "#2563eb",     // Azul forte
-    "Mão de Obra": "#d97706",  // Laranja
-    "Acabamento": "#7c3aed",   // Roxo
-    "Elétrica": "#eab308",     // Amarelo escuro
-    "Escritura": "#059669",    // Verde esmeralda
-    "Planta": "#475569"        // Cinza ardósia
+    "Material": "#007aff",
+    "Mão de Obra": "#ff9500",
+    "Acabamento": "#af52de",
+    "Elétrica": "#ffcc00",
+    "Escritura": "#34c759",
+    "Planta": "#5856d6"
+  };
+
+  const ICONES_CATEGORIAS = {
+    "Material": "🧱",
+    "Mão de Obra": "👷",
+    "Acabamento": "🎨",
+    "Elétrica": "⚡",
+    "Escritura": "📄",
+    "Planta": "📐"
   };
 
   const TODAS_CATEGORIAS = ["Material", "Mão de Obra", "Acabamento", "Elétrica", "Escritura", "Planta"];
 
-  // Estado inicial padrão (carrega instantaneamente)
   let appData = {
     obraAtivaId: "obra_1",
     obras: [
@@ -882,15 +1055,15 @@
   };
 
   let categoriaSelecionada = "Material";
+  let filtroAtual = "Todas";
 
-  // Carregar dados do LocalStorage imediatamente ao abrir
   function carregarDados() {
     const salvo = localStorage.getItem("edva_corretor_db_v1");
     if (salvo) {
       try {
         appData = JSON.parse(salvo);
       } catch (e) {
-        console.error("Erro ao ler dados:", e);
+        console.error(e);
       }
     }
     renderizarTudo();
@@ -904,7 +1077,6 @@
     return appData.obras.find(o => o.id === appData.obraAtivaId) || appData.obras[0];
   }
 
-  // Formatação de Moeda Brasileira (R$)
   function formatarReais(valor) {
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
@@ -928,21 +1100,26 @@
     return isNaN(num) ? 0 : num;
   }
 
-  // Seleção de Categoria
+  function abrirModalAnotar() {
+    document.getElementById("inputValor").value = "";
+    document.getElementById("inputObs").value = "";
+    document.getElementById("modalAnotar").style.display = "flex";
+    setTimeout(() => document.getElementById("inputValor").focus(), 150);
+  }
+
   function selecionarCategoria(botao) {
-    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("ativa"));
-    botao.classList.add("ativa");
+    document.querySelectorAll(".cat-option").forEach(b => b.classList.remove("selecionada"));
+    botao.classList.add("selecionada");
     categoriaSelecionada = botao.getAttribute("data-cat");
   }
 
-  // Adicionar Novo Gasto
   function adicionarGasto() {
     const inputValor = document.getElementById("inputValor");
     const inputObs = document.getElementById("inputObs");
     const valor = lerValorMoeda(inputValor.value);
 
     if (valor <= 0) {
-      mostrarAviso("Digite um valor maior que zero!");
+      mostrarAviso("Digite o valor gasto!");
       inputValor.focus();
       return;
     }
@@ -959,38 +1136,35 @@
     };
 
     const obra = getObraAtiva();
-    obra.gastos.unshift(novoGasto); // Adiciona no topo da lista
+    obra.gastos.unshift(novoGasto);
 
     salvarDados();
-    inputValor.value = "";
-    inputObs.value = "";
+    fecharModais();
     renderizarTudo();
-    mostrarAviso("Gasto anotado com sucesso!");
+    mostrarAviso("Gasto salvo!");
   }
 
-  // Apagar um gasto
   function apagarGasto(idGasto) {
-    if (!confirm("Tem certeza que deseja apagar esta anotação?")) return;
+    if (!confirm("Deseja apagar esta anotação?")) return;
     const obra = getObraAtiva();
     obra.gastos = obra.gastos.filter(g => g.id !== idGasto);
     salvarDados();
     renderizarTudo();
-    mostrarAviso("Anotação apagada.");
+    mostrarAviso("Anotação removida.");
   }
 
-  // Cálculo de Prazo (Em dias ou Atrasado)
   function calcularStatusPrazo(obra) {
     const box = document.getElementById("boxStatusPrazo");
     
     if (!obra.dataInicio || !obra.dataFim) {
-      box.className = "status-prazo status-sem-data";
-      box.innerText = "Toque em 'Editar Obra' para colocar as datas";
+      box.className = "status-pill pill-neutro";
+      box.innerText = "Toque na engrenagem ⚙️ para definir as datas";
       return;
     }
 
     if (obra.porcentagem >= 100) {
-      box.className = "status-prazo status-em-dia";
-      box.innerText = "✅ OBRA 100% CONCLUÍDA!";
+      box.className = "status-pill pill-ok";
+      box.innerText = "Obra 100% Concluída";
       return;
     }
 
@@ -999,15 +1173,13 @@
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
 
-    // 1. Verifica se já passou da data final
     if (hoje > fim) {
       const diasAtraso = Math.floor((hoje - fim) / (1000 * 60 * 60 * 24));
-      box.className = "status-prazo status-atrasado";
-      box.innerText = `⚠️ ATRASADA HÁ ${diasAtraso} DIA(S)`;
+      box.className = "status-pill pill-atraso";
+      box.innerText = `Atrasada há ${diasAtraso} dia(s)`;
       return;
     }
 
-    // 2. Compara o tempo que já passou com a porcentagem concluída
     const tempoTotal = fim - inicio;
     const tempoDecorrido = hoje - inicio;
 
@@ -1015,18 +1187,17 @@
       const pctTempoEsperado = Math.min(100, Math.round((tempoDecorrido / tempoTotal) * 100));
       const diasRestantes = Math.ceil((fim - hoje) / (1000 * 60 * 60 * 24));
 
-      // Tolerância de 10% no cronograma
       if (obra.porcentagem + 10 < pctTempoEsperado) {
-        box.className = "status-prazo status-atrasado";
-        box.innerText = `⚠️ RITMO ATRASADO (Esperado: ${pctTempoEsperado}% | Faltam ${diasRestantes} dias)`;
+        box.className = "status-pill pill-atraso";
+        box.innerText = `Ritmo Atrasado (Esperado: ${pctTempoEsperado}% • Faltam ${diasRestantes} dias)`;
       } else {
-        box.className = "status-prazo status-em-dia";
-        box.innerText = `✅ OBRA EM DIAS (Faltam ${diasRestantes} dias para a meta)`;
+        box.className = "status-pill pill-ok";
+        box.innerText = `Obra em Dias • Faltam ${diasRestantes} dias`;
       }
     } else {
-      const diasParaComecar = Math.ceil((fim - hoje) / (1000 * 60 * 60 * 24));
-      box.className = "status-prazo status-em-dia";
-      box.innerText = `✅ NO PRAZO (Meta em ${diasParaComecar} dias)`;
+      const diasRestantes = Math.ceil((fim - hoje) / (1000 * 60 * 60 * 24));
+      box.className = "status-pill pill-ok";
+      box.innerText = `No Prazo • Meta em ${diasRestantes} dias`;
     }
   }
 
@@ -1036,14 +1207,11 @@
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
   }
 
-  // Renderização Geral da Tela
   function renderizarTudo() {
     const obra = getObraAtiva();
 
-    // Cabeçalho da Obra
     document.getElementById("displayNomeObra").innerText = obra.nome;
 
-    // Totais e Lucro
     const totalGasto = obra.gastos.reduce((acc, item) => acc + item.valor, 0);
     document.getElementById("displayTotalGasto").innerText = formatarReais(totalGasto);
     document.getElementById("displayValorVenda").innerText = formatarReais(obra.valorVenda || 0);
@@ -1052,36 +1220,28 @@
     const elLucro = document.getElementById("displayLucroEstimado");
     if (obra.valorVenda > 0) {
       elLucro.innerText = formatarReais(lucro);
-      elLucro.className = lucro >= 0 ? "lucro-positivo" : "lucro-negativo";
+      elLucro.className = lucro >= 0 ? "texto-verde" : "texto-vermelho";
     } else {
-      elLucro.innerText = "Defina a venda";
+      elLucro.innerText = "Não definido";
       elLucro.className = "";
     }
 
-    // Porcentagem e Datas
     document.getElementById("displayPorcentagem").innerText = obra.porcentagem + "%";
     document.getElementById("barraProgresso").style.width = obra.porcentagem + "%";
     document.getElementById("displayDataInicio").innerText = formatarDataBR(obra.dataInicio);
     document.getElementById("displayDataFim").innerText = formatarDataBR(obra.dataFim);
     calcularStatusPrazo(obra);
 
-    // Gráfico de Barras por Categoria
-    renderizarGrafico(obra.gastos, totalGasto);
-
-    // Lista de Gastos (Planilha)
+    renderizarGraficoEResumo(obra.gastos, totalGasto);
     renderizarListaGastos(obra.gastos);
   }
 
-  function renderizarGrafico(gastos, totalGasto) {
-    const container = document.getElementById("containerGrafico");
-    container.innerHTML = "";
+  function renderizarGraficoEResumo(gastos, totalGasto) {
+    const containerGrafico = document.getElementById("containerGrafico");
+    const gridResumo = document.getElementById("gridResumoCustos");
+    containerGrafico.innerHTML = "";
+    gridResumo.innerHTML = "";
 
-    if (totalGasto === 0) {
-      container.innerHTML = `<p style="color:#64748b; font-size:15px; text-align:center; padding:10px;">Nenhum gasto anotado ainda.</p>`;
-      return;
-    }
-
-    // Agrupar valores por categoria
     const totaisPorCat = {};
     TODAS_CATEGORIAS.forEach(c => totaisPorCat[c] = 0);
     gastos.forEach(g => {
@@ -1090,104 +1250,158 @@
       }
     });
 
-    // Ordenar da maior despesa para a menor
-    const ordenadas = Object.entries(totaisPorCat).sort((a, b) => b[1] - a[1]);
+    if (totalGasto === 0) {
+      containerGrafico.innerHTML = `<p style="color:var(--text-muted); font-size:14px; text-align:center; padding:8px 0;">Nenhum gasto anotado nesta obra ainda.</p>`;
+    } else {
+      const ordenadas = Object.entries(totaisPorCat).sort((a, b) => b[1] - a[1]);
+      ordenadas.forEach(([cat, valor]) => {
+        if (valor === 0) return;
+        const pct = Math.round((valor / totalGasto) * 100);
+        const cor = CORES_CATEGORIAS[cat] || "#007aff";
 
-    ordenadas.forEach(([cat, valor]) => {
-      const pct = totalGasto > 0 ? Math.round((valor / totalGasto) * 100) : 0;
-      const cor = CORES_CATEGORIAS[cat] || "#1e3a8a";
+        const row = document.createElement("div");
+        row.className = "grafico-row";
+        row.onclick = () => filtrarPorCategoriaDireto(cat);
+        row.innerHTML = `
+          <div class="grafico-labels">
+            <span>${ICONES_CATEGORIAS[cat]} ${cat} (${pct}%)</span>
+            <span>${formatarReais(valor)}</span>
+          </div>
+          <div class="grafico-track">
+            <div class="grafico-bar" style="width:${pct}%; background-color:${cor};"></div>
+          </div>
+        `;
+        containerGrafico.appendChild(row);
+      });
+    }
 
-      const div = document.createElement("div");
-      div.className = "grafico-item";
-      div.innerHTML = `
-        <div class="grafico-info">
-          <span>${cat} (${pct}%)</span>
-          <span>${formatarReais(valor)}</span>
+    TODAS_CATEGORIAS.forEach(cat => {
+      const valor = totaisPorCat[cat];
+      const cor = CORES_CATEGORIAS[cat];
+      const ativo = filtroAtual === cat ? "filtro-ativo" : "";
+
+      const card = document.createElement("div");
+      card.className = `custo-mini-card ${ativo}`;
+      card.onclick = () => filtrarPorCategoriaDireto(cat);
+      card.innerHTML = `
+        <div class="custo-cat-nome">
+          <span class="ponto-cor" style="background:${cor};"></span>
+          <span>${cat}</span>
         </div>
-        <div class="grafico-barra-bg">
-          <div class="grafico-barra-fill" style="width: ${pct}%; background-color: ${cor};"></div>
-        </div>
+        <div class="custo-cat-valor">${formatarReais(valor)}</div>
       `;
-      container.appendChild(div);
+      gridResumo.appendChild(card);
     });
+  }
+
+  function filtrarPorCategoriaDireto(cat) {
+    if (filtroAtual === cat) {
+      filtroAtual = "Todas";
+    } else {
+      filtroAtual = cat;
+    }
+
+    document.querySelectorAll(".pill-filtro").forEach(btn => {
+      btn.classList.toggle("ativo", btn.getAttribute("data-cat") === filtroAtual);
+    });
+
+    renderizarTudo();
+  }
+
+  function mudarFiltro(botao) {
+    document.querySelectorAll(".pill-filtro").forEach(b => b.classList.remove("ativo"));
+    botao.classList.add("ativo");
+    filtroAtual = botao.getAttribute("data-cat");
+    renderizarTudo();
   }
 
   function renderizarListaGastos(gastos) {
     const lista = document.getElementById("listaGastos");
-    const filtro = document.getElementById("filtroCategoria").value;
     lista.innerHTML = "";
 
-    const filtrados = filtro === "Todas" ? gastos : gastos.filter(g => g.categoria === filtro);
+    const filtrados = filtroAtual === "Todas" ? gastos : gastos.filter(g => g.categoria === filtroAtual);
     document.getElementById("contadorItens").innerText = `${filtrados.length} item(ns)`;
 
     if (filtrados.length === 0) {
-      lista.innerHTML = `<p style="color:#64748b; font-size:15px; text-align:center; padding:12px;">Nenhuma anotação encontrada.</p>`;
+      lista.innerHTML = `<p style="color:var(--text-muted); font-size:14px; text-align:center; padding:14px 0;">Nenhuma anotação encontrada.</p>`;
       return;
     }
 
     filtrados.forEach(item => {
       const cor = CORES_CATEGORIAS[item.categoria] || "#334155";
       const row = document.createElement("div");
-      row.className = "gasto-row";
+      row.className = "anotacao-item";
       row.innerHTML = `
-        <div class="gasto-detalhes">
-          <span class="gasto-cat-badge" style="background-color:${cor};">${item.categoria}</span>
-          ${item.obs ? `<span class="gasto-obs">${item.obs}</span>` : ""}
-          <span class="gasto-data">Data: ${item.data}</span>
+        <div class="anotacao-esq">
+          <span class="anotacao-badge" style="background-color:${cor};">${item.categoria}</span>
+          ${item.obs ? `<span class="anotacao-obs">${item.obs}</span>` : ""}
+          <span class="anotacao-data">${item.data}</span>
         </div>
-        <div class="gasto-direita">
-          <span class="gasto-valor">${formatarReais(item.valor)}</span>
-          <button class="btn-apagar" onclick="apagarGasto('${item.id}')" title="Apagar">✕</button>
+        <div class="anotacao-dir">
+          <span class="anotacao-valor">${formatarReais(item.valor)}</span>
+          <button class="btn-excluir-item" onclick="apagarGasto('${item.id}')" title="Apagar">✕</button>
         </div>
       `;
       lista.appendChild(row);
     });
   }
 
-  // Controles dos Modais
   function fecharModais() {
-    document.querySelectorAll(".modal-overlay").forEach(m => m.style.display = "none");
+    document.querySelectorAll(".modal-backdrop").forEach(m => m.style.display = "none");
   }
 
+  function fecharSeClicarFora(e, id) {
+    if (e.target.id === id) fecharModais();
+  }
+
+  // Modal de Porcentagem (Digitação Direta)
   function abrirModalPorcentagem() {
     const obra = getObraAtiva();
-    document.getElementById("sliderPct").value = obra.porcentagem;
-    document.getElementById("modalPctValor").innerText = obra.porcentagem + "%";
+    const input = document.getElementById("inputPctNumero");
+    input.value = obra.porcentagem;
     document.getElementById("modalPorcentagem").style.display = "flex";
+    setTimeout(() => {
+      input.focus();
+      input.select();
+    }, 150);
   }
 
-  function atualizarPreviewPct(val) {
-    document.getElementById("modalPctValor").innerText = val + "%";
-  }
-
-  function setPctAtalho(val) {
-    document.getElementById("sliderPct").value = val;
-    atualizarPreviewPct(val);
+  function limitarPorcentagem(campo) {
+    let val = campo.value.replace(/\D/g, "");
+    if (val === "") {
+      campo.value = "";
+      return;
+    }
+    let num = parseInt(val, 10);
+    if (num > 100) num = 100;
+    if (num < 0) num = 0;
+    campo.value = num;
   }
 
   function salvarPorcentagem() {
     const obra = getObraAtiva();
-    obra.porcentagem = parseInt(document.getElementById("sliderPct").value, 10);
+    const input = document.getElementById("inputPctNumero");
+    let num = parseInt(input.value, 10);
+    if (isNaN(num) || num < 0) num = 0;
+    if (num > 100) num = 100;
+
+    obra.porcentagem = num;
     salvarDados();
     renderizarTudo();
     fecharModais();
     mostrarAviso("Porcentagem atualizada!");
   }
 
-  function abrirModalConfigObra() {
+  function abrirModalEngrenagem() {
     const obra = getObraAtiva();
     document.getElementById("editNomeObra").value = obra.nome;
     document.getElementById("editDataInicio").value = obra.dataInicio || "";
     document.getElementById("editDataFim").value = obra.dataFim || "";
-    
-    const campoVenda = document.getElementById("editValorVenda");
-    if (obra.valorVenda > 0) {
-      campoVenda.value = formatarReais(obra.valorVenda);
-    } else {
-      campoVenda.value = "";
-    }
 
-    document.getElementById("modalConfigObra").style.display = "flex";
+    const campoVenda = document.getElementById("editValorVenda");
+    campoVenda.value = obra.valorVenda > 0 ? formatarReais(obra.valorVenda) : "";
+
+    document.getElementById("modalEngrenagem").style.display = "flex";
   }
 
   function salvarConfigObra() {
@@ -1202,10 +1416,9 @@
     salvarDados();
     renderizarTudo();
     fecharModais();
-    mostrarAviso("Dados da obra salvos!");
+    mostrarAviso("Configurações salvas!");
   }
 
-  // Gerenciar Múltiplas Casas
   function abrirModalObras() {
     const container = document.getElementById("listaObrasModal");
     container.innerHTML = "";
@@ -1214,20 +1427,21 @@
       const total = o.gastos.reduce((acc, g) => acc + g.valor, 0);
       const ativa = o.id === appData.obraAtivaId;
       const div = document.createElement("div");
-      div.className = "lista-obras-item" + (ativa ? " selecionada" : "");
+      div.className = "casa-item-card" + (ativa ? " ativa" : "");
       div.onclick = () => {
         appData.obraAtivaId = o.id;
+        filtroAtual = "Todas";
         salvarDados();
         renderizarTudo();
         fecharModais();
-        mostrarAviso("Obra selecionada: " + o.nome);
+        mostrarAviso("Obra aberta: " + o.nome);
       };
       div.innerHTML = `
         <div>
           <strong style="font-size:16px; display:block;">${o.nome}</strong>
-          <span style="font-size:13px; color:#64748b;">Gasto: ${formatarReais(total)} • ${o.porcentagem}% pronto</span>
+          <span style="font-size:13px; color:var(--text-muted);">Gasto: ${formatarReais(total)} • ${o.porcentagem}% pronto</span>
         </div>
-        <span style="font-weight:800; color:#1e3a8a;">${ativa ? "ABERTA" : "Abrir →"}</span>
+        <span style="font-weight:800; color:var(--primary); font-size:14px;">${ativa ? "Atual" : "Abrir"}</span>
       `;
       container.appendChild(div);
     });
@@ -1255,51 +1469,56 @@
 
     appData.obras.push(nova);
     appData.obraAtivaId = nova.id;
+    filtroAtual = "Todas";
     input.value = "";
     salvarDados();
     renderizarTudo();
     fecharModais();
-    mostrarAviso("Nova obra criada!");
+    mostrarAviso("Nova casa criada!");
   }
 
-  // Enviar Resumo Prático pelo WhatsApp
   function enviarResumoWhatsApp() {
     const obra = getObraAtiva();
     const totalGasto = obra.gastos.reduce((acc, item) => acc + item.valor, 0);
+    const statusTexto = document.getElementById("boxStatusPrazo").innerText;
 
     const totaisPorCat = {};
     TODAS_CATEGORIAS.forEach(c => totaisPorCat[c] = 0);
     obra.gastos.forEach(g => totaisPorCat[g.categoria] += g.valor);
 
-    let texto = `*RESUMO DA OBRA - EDVA CORRETOR*\n`;
-    texto += `🏠 *Obra:* ${obra.nome}\n`;
-    texto += `📊 *Andamento:* ${obra.porcentagem}% concluído\n`;
-    texto += `💰 *Total Gasto:* ${formatarReais(totalGasto)}\n\n`;
-    texto += `*Gastos por Tipo:*\n`;
+    const linhas = [
+      `*RELATÓRIO DE OBRA*`,
+      `*EDVA CORRETOR*`,
+      `────────────────────`,
+      `*Obra:* ${obra.nome}`,
+      `*Andamento:* ${obra.porcentagem}% concluído`,
+      `*Início:* ${formatarDataBR(obra.dataInicio)}`,
+      `*Meta Fim:* ${formatarDataBR(obra.dataFim)}`,
+      `*Prazo:* ${statusTexto}`,
+      `────────────────────`,
+      `*RESUMO DOS CUSTOS*`
+    ];
 
     TODAS_CATEGORIAS.forEach(cat => {
-      if (totaisPorCat[cat] > 0) {
-        texto += `• ${cat}: ${formatarReais(totaisPorCat[cat])}\n`;
-      }
+      const val = totaisPorCat[cat];
+      const pct = totalGasto > 0 ? Math.round((val / totalGasto) * 100) : 0;
+      linhas.push(`▪ *${cat}:* ${formatarReais(val)} (${pct}%)`);
     });
 
-    const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+    linhas.push(`────────────────────`);
+    linhas.push(`*TOTAL GASTO:* ${formatarReais(totalGasto)}`);
+
+    if (obra.valorVenda > 0) {
+      const lucro = obra.valorVenda - totalGasto;
+      linhas.push(`*Valor de Venda:* ${formatarReais(obra.valorVenda)}`);
+      linhas.push(`*Lucro Previsto:* ${formatarReais(lucro)}`);
+    }
+
+    const textoFinal = linhas.join("\n");
+    const url = `https://wa.me/?text=${encodeURIComponent(textoFinal)}`;
     window.open(url, "_blank");
   }
 
-  // Exportar Arquivo de Segurança (Backup)
-  function exportarBackup() {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
-    const link = document.createElement("a");
-    link.setAttribute("href", dataStr);
-    link.setAttribute("download", "backup_edva_corretor.json");
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    mostrarAviso("Cópia salva no celular!");
-  }
-
-  // Toast de Feedback
   function mostrarAviso(msg) {
     const toast = document.getElementById("toastMsg");
     toast.innerText = msg;
@@ -1307,10 +1526,9 @@
     clearTimeout(window.toastTimer);
     window.toastTimer = setTimeout(() => {
       toast.style.display = "none";
-    }, 2500);
+    }, 2200);
   }
 
-  // Inicia o aplicativo imediatamente sem tela de carregamento
   carregarDados();
 </script>
 
